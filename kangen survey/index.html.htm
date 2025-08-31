@@ -1,0 +1,597 @@
+<!DOCTYPE html>  
+<html lang="hi">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Kangen Water - Health Survey</title>  
+    <style>  
+        * {  
+            margin: 0;  
+            padding: 0;  
+            box-sizing: border-box;  
+        }  
+        body {  
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  
+            min-height: 100vh;  
+            padding: 20px;  
+        }  
+      
+        .container {  
+            max-width: 800px;  
+            margin: 0 auto;  
+            background: white;  
+            border-radius: 15px;  
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);  
+            overflow: hidden;  
+        }  
+      
+        .header {  
+            background: linear-gradient(135deg, #2196F3 0%, #21CBF3 100%);  
+            color: white;  
+            padding: 30px;  
+            text-align: center;  
+        }  
+      
+        .logo-section {  
+            display: flex;  
+            align-items: center;  
+            justify-content: center;  
+            margin-bottom: 15px;  
+        }  
+      
+        .logo {  
+            background: white;  
+            color: #2196F3;  
+            width: 60px;  
+            height: 60px;  
+            border-radius: 50%;  
+            display: flex;  
+            align-items: center;  
+            justify-content: center;  
+            font-weight: bold;  
+            font-size: 24px;  
+            margin-right: 20px;  
+        }  
+      
+        .header h1 {  
+            font-size: 2.2em;  
+            margin-bottom: 8px;  
+            font-weight: 300;  
+        }  
+      
+        .header p {  
+            font-size: 1.1em;  
+            opacity: 0.9;  
+        }  
+      
+        .form-container {  
+            padding: 40px;  
+        }  
+      
+        .question {  
+            margin-bottom: 25px;  
+            padding: 25px;  
+            background: #ffffff;  
+            border-radius: 12px;  
+            border: 1px solid #e1e5e9;  
+            transition: transform 0.2s, box-shadow 0.2s;  
+        }  
+      
+        .question:hover {  
+            transform: translateY(-2px);  
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);  
+        }  
+      
+        .question h3 {  
+            color: #333;  
+            margin-bottom: 20px;  
+            font-size: 1.1em;  
+            line-height: 1.5;  
+        }  
+      
+        .question-number {  
+            background: linear-gradient(135deg, #2196F3, #21CBF3);  
+            color: white;  
+            width: 30px;  
+            height: 30px;  
+            border-radius: 50%;  
+            display: inline-flex;  
+            align-items: center;  
+            justify-content: center;  
+            font-weight: bold;  
+            margin-right: 15px;  
+            font-size: 14px;  
+        }  
+      
+        .options {  
+            display: flex;  
+            gap: 15px;  
+            flex-wrap: wrap;  
+        }  
+      
+        .checkbox-options {  
+            display: grid;  
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));  
+            gap: 15px;  
+        }  
+      
+        .option {  
+            display: flex;  
+            align-items: center;  
+            cursor: pointer;  
+            padding: 12px 20px;  
+            border: 2px solid #e1e5e9;  
+            border-radius: 25px;  
+            transition: all 0.3s;  
+            background: white;  
+        }  
+      
+        .option:hover {  
+            border-color: #2196F3;  
+            background: #f0f8ff;  
+        }  
+      
+        .option input {  
+            margin-right: 10px;  
+            transform: scale(1.2);  
+        }  
+      
+        .option input:checked + span {  
+            color: #2196F3;  
+            font-weight: 600;  
+        }  
+      
+        .option:has(input:checked) {  
+            border-color: #2196F3;  
+            background: #f0f8ff;  
+        }  
+      
+        .text-input {  
+            width: 100%;  
+            padding: 12px;  
+            border: 2px solid #e1e5e9;  
+            border-radius: 8px;  
+            font-size: 16px;  
+            margin-top: 10px;  
+        }  
+      
+        .text-input:focus {  
+            outline: none;  
+            border-color: #2196F3;  
+        }  
+      
+        .reference-section {  
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  
+            color: white;  
+            padding: 30px;  
+            border-radius: 12px;  
+            margin-top: 30px;  
+        }  
+      
+        .reference-section h3 {  
+            margin-bottom: 20px;  
+            font-size: 1.4em;  
+        }  
+      
+        .reference-inputs {  
+            display: grid;  
+            gap: 15px;  
+        }  
+      
+        .reference-item {  
+            display: grid;  
+            grid-template-columns: 1fr 1fr;  
+            gap: 15px;  
+        }  
+      
+        .reference-section input {  
+            padding: 12px;  
+            border: none;  
+            border-radius: 8px;  
+            font-size: 16px;  
+            background: rgba(255,255,255,0.9);  
+        }  
+      
+        .submit-btn {  
+            background: linear-gradient(135deg, #4CAF50, #45a049);  
+            color: white;  
+            border: none;  
+            padding: 18px 40px;  
+            border-radius: 50px;  
+            font-size: 18px;  
+            font-weight: 600;  
+            cursor: pointer;  
+            width: 100%;  
+            margin-top: 30px;  
+            transition: transform 0.2s, box-shadow 0.2s;  
+        }  
+      
+        .submit-btn:hover {  
+            transform: translateY(-2px);  
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);  
+        }  
+      
+        .loading {  
+            display: none;  
+            text-align: center;  
+            padding: 20px;  
+        }  
+      
+        .error-message {  
+            color: #f44336;  
+            font-size: 14px;  
+            margin-top: 5px;  
+        }  
+      
+        @media (max-width: 768px) {  
+            .checkbox-options {  
+                grid-template-columns: 1fr;  
+            }  
+          
+            .reference-item {  
+                grid-template-columns: 1fr;  
+            }  
+          
+            .options {  
+                flex-direction: column;  
+            }  
+          
+            .header h1 {  
+                font-size: 1.8em;  
+            }  
+          
+            .form-container {  
+                padding: 20px;  
+            }  
+        }  
+    </style>
+</head>  
+<body>  
+    <div class="container">  
+        <div class="header">  
+            <div class="logo-section">  
+                <div class="logo">⚡</div>  
+                <div>  
+                    <h1>Change Your Water, Change Your Life</h1>  
+                    <p>आपका बहुमूल्य फीडबैक/ Your Valuable feedback</p>  
+                </div>  
+            </div>  
+        </div>  
+
+        <form class="form-container" id="surveyForm">  
+          
+            <div class="question">  
+                <h3><span class="question-number">1</span>आपको Kangen Water की कौन-सी विशेषता सबसे अच्छी लगी?</h3>  
+                <div class="checkbox-options">  
+                    <label class="option">  
+                        <input type="checkbox" name="features" value="Anti-Oxidant">  
+                        <span>Anti-Oxidant या ताज़ा पानी</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="features" value="Alkaline">  
+                        <span>Alkaline ionized</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="features" value="Micro-Cluster">  
+                        <span>Micro-Cluster पतला पानी</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="features" value="11.5 pH">  
+                        <span>11.5 pH pesticides free करने वाला जल </span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="features" value="सभी">  
+                        <span>या सभी</span>  
+                    </label>  
+                </div>  
+            </div>  
+
+            <div class="question">  
+                <h3><span class="question-number">2</span>आज के बाद आप अपने परिवार को कौन सा पानी पिलाना चाहेंगे?</h3>  
+                <div class="options">  
+                    <label class="option">  
+                        <input type="radio" name="water_choice" value="Kangen Water" required>  
+                        <span>Kangen Water (गंगाजल तुल्य)</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="radio" name="water_choice" value="Normal RO/Filtered Water" required>  
+                        <span>Normal RO / Filtered Water</span>  
+                    </label>  
+                </div>  
+            </div>  
+
+            <div class="question">  
+                <h3><span class="question-number">3</span>आपके अनुसार आज के समय में कौन-सी बीमारी सबसे ज्यादा खतरनाक है?</h3>  
+                <div class="checkbox-options">  
+                    <label class="option">  
+                        <input type="checkbox" name="diseases" value="कैंसर">  
+                        <span>कैंसर</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="diseases" value="शुगर">  
+                        <span>शुगर</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="diseases" value="हार्ट डिज़ीज़">  
+                        <span>हार्ट डिज़ीज़</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="diseases" value="किडनी">  
+                        <span>किडनी</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="diseases" value="Obesity">  
+                        <span>Obesity</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="diseases" value="BP">  
+                        <span>BP</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="diseases" value="Acidity">  
+                        <span>Acidity</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="diseases" value="Liver Problems">  
+                        <span>Liver Problems</span>  
+                    </label>  
+                </div>  
+            </div>  
+
+            <div class="question">  
+                <h3><span class="question-number">4</span>क्या आपके परिवार का कोई भी सदस्य किसी भी बीमारी से ग्रस्त है?</h3>  
+                <div class="options">  
+                    <label class="option">  
+                        <input type="radio" name="family_health" value="हाँ" required>  
+                        <span>हाँ</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="radio" name="family_health" value="नहीं" required>  
+                        <span>नहीं</span>  
+                    </label>  
+                </div>  
+                <input type="text" class="text-input" name="disease_name" placeholder="यदि हाँ, तो बीमारी का नाम लिखें">  
+            </div>  
+
+            <div class="question">  
+                <h3><span class="question-number">5</span>क्या आप मानते हैं कि आजकल हर घर में कोई न कोई health problem है - BP, diabetes, acidity, kidney stones?</h3>  
+                <div class="options">  
+                    <label class="option">  
+                        <input type="radio" name="q5" value="हाँ" required>  
+                        <span>हाँ</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="radio" name="q5" value="नहीं" required>  
+                        <span>नहीं</span>  
+                    </label>  
+                </div>  
+            </div>  
+
+            <div class="question">  
+                <h3><span class="question-number">6</span>सोचिए, हर महीने hospital bills पर जितना खर्च होता है, उतने में क्या ये machine EMI पर नहीं आ सकती?</h3>  
+                <div class="options">  
+                    <label class="option">  
+                        <input type="radio" name="q6" value="हाँ" required>  
+                        <span>हाँ</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="radio" name="q6" value="नहीं" required>  
+                        <span>नहीं</span>  
+                    </label>  
+                </div>  
+            </div>  
+
+            <div class="question">  
+                <h3><span class="question-number">7</span>क्या आपको लगता है कि जब हम अपने बच्चों को best education, gadgets देते हैं, तो best health foundation भी देना चाहिए?</h3>  
+                <div class="options">  
+                    <label class="option">  
+                        <input type="radio" name="q7" value="हाँ" required>  
+                        <span>हाँ</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="radio" name="q7" value="नहीं" required>  
+                        <span>नहीं</span>  
+                    </label>  
+                </div>  
+            </div>  
+
+            <div class="question">  
+                <h3><span class="question-number">8</span>आप Kangen Machine अपने घर में क्यों लगाना चाहेंगे?</h3>  
+                <div class="checkbox-options">  
+                    <label class="option">  
+                        <input type="checkbox" name="reasons" value="उत्तम स्वास्थ्य">  
+                        <span>उत्तम स्वास्थ्य के लिए</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="reasons" value="आर्थिक लाभ">  
+                        <span>आर्थिक लाभ के लिए</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="reasons" value="सेवा">  
+                        <span>सेवा के लिए</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="reasons" value="सभी">  
+                        <span>सभी के लिए</span>  
+                    </label>  
+                </div>  
+            </div>  
+
+            <div class="question">  
+                <h3><span class="question-number">9</span>अपने घर के लिए आपको कौन-सी मशीन पसंद है?</h3>  
+                <div class="checkbox-options">  
+                    <label class="option">  
+                        <input type="checkbox" name="machine_type" value="JR-IV">  
+                        <span>JR-IV</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="machine_type" value="SD501">  
+                        <span>SD501</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="machine_type" value="K8">  
+                        <span>K8</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="checkbox" name="machine_type" value="SUPER501">  
+                        <span>SUPER501</span>  
+                    </label>  
+                </div>  
+            </div>  
+
+            <div class="question">  
+                <h3><span class="question-number">10</span>आप Kangen मशीन का भुगतान किस प्रकार करना चाहेंगे?</h3>  
+                <div class="options">  
+                    <label class="option">  
+                        <input type="radio" name="payment" value="पूरा भुगतान" required>  
+                        <span>आज ही पूरा भुगतान</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="radio" name="payment" value="आंशिक भुगतान" required>  
+                        <span>अभी आंशिक भुगतान करके बुकिंग</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="radio" name="payment" value="EMI" required>  
+                        <span>EMI विकल्प द्वारा</span>  
+                    </label>  
+                </div>  
+            </div>  
+
+            <div class="question">  
+                <h3><span class="question-number">11</span>क्या आप health से जुड़ी investments में delay नहीं करते और timely decisions लेना पसंद करते हैं?</h3>  
+                <div class="options">  
+                    <label class="option">  
+                        <input type="radio" name="q11" value="हाँ" required>  
+                        <span>हाँ</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="radio" name="q11" value="नहीं" required>  
+                        <span>नहीं</span>  
+                    </label>  
+                </div>  
+            </div>  
+
+            <div class="question">  
+                <h3><span class="question-number">12</span>क्या आपके circle में ऐसे लोग हैं जो health conscious हैं और genuinely caring family members हैं - जिन्हें यह valuable information मिलनी चाहिए?</h3>  
+                <div class="options">  
+                    <label class="option">  
+                        <input type="radio" name="q12" value="हाँ" required>  
+                        <span>हाँ</span>  
+                    </label>  
+                    <label class="option">  
+                        <input type="radio" name="q12" value="नहीं" required>  
+                        <span>नहीं</span>  
+                    </label>  
+                </div>  
+            </div>  
+
+            <div class="reference-section">  
+                <h3>🤝 Reference Friends/Family</h3>  
+                <p style="margin-bottom: 20px; opacity: 0.9;">कृपया 2-3 ऐसे परिवारों के नाम और नंबर लिखें जिन्हें यह जानकारी ज़रूरी है:</p>  
+                  
+                <div class="reference-inputs">  
+                    <div class="reference-item">  
+                        <input type="text" name="ref1_name" placeholder="Reference 1 - Name">  
+                        <input type="tel" name="ref1_mobile" placeholder="Mobile Number" pattern="[0-9]{10}">  
+                    </div>  
+                    <div class="reference-item">  
+                        <input type="text" name="ref2_name" placeholder="Reference 2 - Name">  
+                        <input type="tel" name="ref2_mobile" placeholder="Mobile Number" pattern="[0-9]{10}">  
+                    </div>  
+                    <div class="reference-item">  
+                        <input type="text" name="ref3_name" placeholder="Reference 3 - Name">  
+                        <input type="tel" name="ref3_mobile" placeholder="Mobile Number" pattern="[0-9]{10}">  
+                    </div>  
+                </div>  
+            </div>  
+
+            <button type="submit" class="submit-btn" id="submitBtn">  
+                📤 Submit Feedback / फीडबैक जमा करें  
+            </button>  
+              
+            <div class="loading" id="loadingMsg">  
+                <p>⏳ Redirecting to WhatsApp...</p>  
+            </div>  
+        </form>  
+    </div>  
+
+    <script>  
+        document.getElementById('surveyForm').addEventListener('submit', function(e) {  
+            e.preventDefault();  
+              
+            // Show loading state  
+            const submitBtn = document.getElementById('submitBtn');  
+            const loadingMsg = document.getElementById('loadingMsg');  
+              
+            submitBtn.style.display = 'none';  
+            loadingMsg.style.display = 'block';  
+              
+            const formData = new FormData(this);  
+            let message = "🌊 *Kangen Water Survey Response*\n\n";  
+              
+            message += "⚡ *Survey Responses:*\n\n";  
+              
+            // 1. Features liked  
+            const features = formData.getAll('features');  
+            message += `1. पसंदीदा विशेषताएं: ${features.join(', ') || 'कोई नहीं'}\n\n`;  
+              
+            // 2. Water choice  
+            message += `2. पानी की पसंद: ${formData.get('water_choice')}\n\n`;  
+              
+            // 3. Most dangerous diseases  
+            const diseases = formData.getAll('diseases');  
+            message += `3. सबसे खतरनाक बीमारी: ${diseases.join(', ') || 'कोई नहीं'}\n\n`;  
+              
+            // 4. Family health  
+            message += `4. परिवार में बीमारी: ${formData.get('family_health')}\n`;  
+            const diseaseName = formData.get('disease_name');  
+            if(diseaseName) {  
+                message += `   बीमारी का नाम: ${diseaseName}\n`;  
+            }  
+            message += '\n';  
+              
+            // 5-7. Psychology questions  
+            message += `5. हर घर में health problem: ${formData.get('q5')}\n\n`;  
+            message += `6. Hospital bills vs EMI: ${formData.get('q6')}\n\n`;  
+            message += `7. बच्चों को best health foundation: ${formData.get('q7')}\n\n`;  
+              
+            // 8. Reasons for machine  
+            const reasons = formData.getAll('reasons');  
+            message += `8. Machine लगाने की वजह: ${reasons.join(', ') || 'कोई नहीं'}\n\n`;  
+              
+            // 9. Machine type  
+            const machineType = formData.getAll('machine_type');  
+            message += `9. पसंदीदा Machine: ${machineType.join(', ') || 'कोई नहीं'}\n\n`;  
+              
+            // 10. Payment method  
+            message += `10. Payment Method: ${formData.get('payment')}\n\n`;  
+              
+            // 11-12. Decision making  
+            message += `11. Health investments में timely decisions: ${formData.get('q11')}\n\n`;  
+            message += `12. Health conscious circle: ${formData.get('q12')}\n\n`;  
+              
+            // References  
+            message += "👥 *References:*\n";  
+            for(let i = 1; i <= 3; i++) {  
+                const refName = formData.get(`ref${i}_name`);  
+                const refMobile = formData.get(`ref${i}_mobile`);  
+                if(refName || refMobile) {  
+                    message += `${i}. ${refName || 'N/A'} - ${refMobile || 'N/A'}\n`;  
+                }  
+            }  
+              
+            // Create WhatsApp URL  
+            const phoneNumber = "918770343316"; // Replace with actual number  
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;  
+              
+            // Redirect to WhatsApp  
+            setTimeout(() => {  
+                window.open(whatsappURL, '_blank');  
+                submitBtn.style.display = 'block';  
+                loadingMsg.style.display = 'none';  
+            }, 1500);  
+        });  
+    </script>  
+</body>  
+</html>
